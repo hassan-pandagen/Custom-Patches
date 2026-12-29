@@ -84,6 +84,19 @@ export default function AboutUs() {
               </div>
             ))}
 
+            {/* Website credit: a normal, followed link on this page only */}
+            <div className="flex border-l-4 border-brand-orange pl-6 py-1">
+              <p className="text-[16px] md:text-[18px] text-gray-600 font-normal leading-relaxed max-w-[1130px]">
+                <a
+                  href="https://www.pandacodegen.com/work/mycustompatches"
+                  className="text-brand-orange underline underline-offset-2 hover:text-brand-dark"
+                >
+                  PandaCodeGen
+                </a>{" "}
+                rebuilt our website.
+              </p>
+            </div>
+
             {/* 3. TRUST BADGES */}
             <div className="mt-4">
               <h3 className="text-lg font-bold text-brand-dark uppercase mb-4">5 Star Ratings</h3>

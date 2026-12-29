@@ -96,6 +96,18 @@ export default function Home() {
         <QuoteForm />
       </Modal>
 
+      {/* Website credit: homepage only, so it stays out of the shared Footer */}
+      <p className="px-6 py-4 text-center text-xs text-gray-500">
+        Website by{" "}
+        <a
+          href="https://www.pandacodegen.com/"
+          rel="nofollow noopener"
+          className="underline underline-offset-2 hover:text-brand-orange"
+        >
+          PandaCodeGen
+        </a>
+      </p>
+
       <Footer />
     </main>
   );
