@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Printed Patches | My Custom Patches",
+  description: "Custom printed patches with photographic detail and unlimited colors, for gradients, portraits and complex artwork. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function PrintedPatchesPage() {
   return (

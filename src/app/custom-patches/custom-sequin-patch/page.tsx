@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Sequin Patches | My Custom Patches",
+  description: "Reversible flip sequin patches that change color when brushed, for fashion, dance wear and children's clothing. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function SequinPatchesPage() {
   return (

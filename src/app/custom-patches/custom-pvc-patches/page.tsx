@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom PVC Patches | My Custom Patches",
+  description: "Flexible, waterproof custom PVC (rubber) patches with 3D effects for outdoor, tactical and workwear brands. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function PVCPatchesPage() {
   return (

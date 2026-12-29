@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Leather Patches | My Custom Patches",
+  description: "Custom patches in genuine or faux leather, debossed, embossed or printed, for denim, trucker hats and outdoor apparel. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function LeatherPatchesPage() {
   return (

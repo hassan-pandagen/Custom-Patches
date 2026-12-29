@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Chenille Patches | My Custom Patches",
+  description: "Plush custom chenille patches for letterman jackets, hoodies and retro-inspired apparel, applied by heat press. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function ChenillePatchesPage() {
   return (

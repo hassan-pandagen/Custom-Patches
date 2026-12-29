@@ -1,35 +1,39 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { useParams, notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Modal } from "@/components/ui/Modal";
-import { QuoteForm } from "@/components/QuoteForm";
 import { BlogContent } from "@/components/BlogContent";
-import { getBlogBySlug, getRelatedBlogs, BLOG_CATEGORIES } from "@/data/blogs";
+import { BLOG_POSTS, getBlogBySlug, getRelatedBlogs, BLOG_CATEGORIES } from "@/data/blogs";
+import { SITE_URL } from "@/lib/site";
 import { Calendar, Clock, User, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { BlogQuoteButton, BlogQuoteShell } from "./BlogQuote";
 
-export default function BlogPostPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
-  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+type Props = { params: Promise<{ slug: string }> };
 
+// Every post is built ahead of time, so a broken post stops the build.
+// Any other address under /blog/ is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = getBlogBySlug((await params).slug);
+
+  return {
+    title: post.metaTitle,
+    description: post.metaDescription,
+    // Keep a post with no text yet out of Google until it is written
+    ...(!post.content.trim() && { robots: { index: false } }),
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
   const post = getBlogBySlug(slug);
-  const relatedPosts = post ? getRelatedBlogs(slug, 3) : [];
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!post) {
-    notFound();
-  }
-
+  const relatedPosts = getRelatedBlogs(slug, 3);
   const category = BLOG_CATEGORIES.find(c => c.slug === post.category);
 
   // Generate article schema for SEO
@@ -38,7 +42,7 @@ export default function BlogPostPage() {
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.description,
-    "image": post.image,
+    "image": `${SITE_URL}${post.image}`,
     "datePublished": post.publishDate,
     "dateModified": post.publishDate,
     "author": {
@@ -47,25 +51,23 @@ export default function BlogPostPage() {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Panda Patches",
+      "name": "My Custom Patches",
       "logo": {
         "@type": "ImageObject",
-        "url": "/assets/logo.png",
+        "url": `${SITE_URL}/assets/logo.png`,
       },
     },
   };
 
   return (
     <>
-      {isMounted && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }}
+      />
 
       <main className="min-h-screen bg-white font-sans">
-        <Navbar onOpenQuote={() => setIsQuoteOpen(true)} />
+        <BlogQuoteShell>
 
         {/* Breadcrumb */}
         <div className="pt-32 pb-8 bg-gray-50">
@@ -110,7 +112,7 @@ export default function BlogPostPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-5 h-5" />
-                  <span>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                  <span>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-5 h-5" />
@@ -140,7 +142,7 @@ export default function BlogPostPage() {
 
           {/* Content */}
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <BlogContent content={post.content} post={post} />
+            <BlogContent content={post.content} />
 
             {/* CTA Box */}
             <div className="mt-16 bg-black rounded-2xl p-8 md:p-12 text-center text-white shadow-xl">
@@ -150,13 +152,7 @@ export default function BlogPostPage() {
               <p className="text-lg mb-8 text-white/90 max-w-2xl mx-auto">
                 Get a custom quote for your clothing brand. We offer rush delivery in 4-7 days and US quality standards.
               </p>
-              <Button
-                size="lg"
-                onClick={() => setIsQuoteOpen(true)}
-                className="bg-brand-orange text-white hover:bg-brand-red font-bold"
-              >
-                Get Custom Quote
-              </Button>
+              <BlogQuoteButton />
             </div>
 
             {/* Author Bio */}
@@ -246,18 +242,7 @@ export default function BlogPostPage() {
           </section>
         )}
 
-        <Modal isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)}>
-          <div className="mb-6 text-center">
-            <h2 className="text-2xl font-bold">
-              <span className="text-white">Unlock </span>
-              <span className="text-brand-orange">Special Rates</span>
-            </h2>
-            <p className="mt-2 text-sm text-gray-400">
-              Fill out the details below and attach your design.
-            </p>
-          </div>
-          <QuoteForm />
-        </Modal>
+        </BlogQuoteShell>
 
         <Footer />
       </main>

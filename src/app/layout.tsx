@@ -11,9 +11,10 @@ const poppins = Poppins({
   display: "swap", // Prevent FOUT (Flash of Unstyled Text)
 });
 
+// This title and description are the homepage's. Every other page needs its own.
 export const metadata: Metadata = {
-  title: "My Custom Patches",
-  description: "Custom patches built with Next.js",
+  title: "Custom Patches for Clothing Brands | My Custom Patches",
+  description: "Premium embroidered, chenille and PVC patches for clothing brands, applied in seconds with heat press transfers. Rush delivery in 4-7 days.",
   icons: {
     icon: "/assets/logo.png",
     shortcut: "/assets/logo.png",

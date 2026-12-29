@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Woven Patches | My Custom Patches",
+  description: "Custom woven patches that capture fine lines and small text, for sportswear and corporate apparel. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function WovenPatchesPage() {
   return (

@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom 3D Embroidery Transfer | My Custom Patches",
+  description: "Embroidery on placement tape that heat presses onto garments in 10-15 seconds and looks like direct embroidery. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function ThreeDEmbroideryPage() {
   return (

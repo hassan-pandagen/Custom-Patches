@@ -1,25 +1,17 @@
-"use client";
-
-import { BlogPost } from "@/types/blog";
-import DOMPurify from "dompurify";
-
 interface BlogContentProps {
+  // HTML written by us in src/data/blogs.ts. Never pass visitor input here: it is not cleaned.
   content: string;
-  post: BlogPost;
 }
 
-export function BlogContent({ content, post }: BlogContentProps) {
-  // Sanitize the HTML content to prevent XSS attacks
-  const sanitizedContent = DOMPurify.sanitize(content);
-
+export function BlogContent({ content }: BlogContentProps) {
   return (
     <div className="prose prose-lg max-w-none">
       <div
         className="blog-content"
-        dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+        dangerouslySetInnerHTML={{ __html: content }}
       />
 
-      <style jsx global>{`
+      <style>{`
         .blog-content {
           color: #374151;
           line-height: 1.8;

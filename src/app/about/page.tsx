@@ -29,7 +29,7 @@ const REVIEWS = [
 const TEXT_BLOCKS = [
   {
     title: "Innovation Partners for Ambitious Clothing Brands",
-    desc: "For over 8 years, Panda Patches has pioneered custom patch solutions for the apparel industry. We're not just patch makers – we're innovation partners helping clothing brands, from garage startups to established fashion houses, differentiate their products with premium custom patches. Trusted by hundreds of businesses nationwide, we combine traditional craftsmanship with cutting-edge heat press transfer technology to deliver results that exceed US quality standards."
+    desc: "For over 8 years, My Custom Patches has pioneered custom patch solutions for the apparel industry. We're not just patch makers – we're innovation partners helping clothing brands, from garage startups to established fashion houses, differentiate their products with premium custom patches. Trusted by hundreds of businesses nationwide, we combine traditional craftsmanship with cutting-edge heat press transfer technology to deliver results that exceed US quality standards."
   },
   {
     title: "The Technology That Changed Everything",
@@ -121,7 +121,7 @@ export default function AboutUs() {
             <div className="space-y-8">
               {/* 50px Heading */}
               <h2 className="text-[36px] md:text-[50px] font-bold uppercase leading-tight">
-                <span className="text-brand-dark">PANDA PATCHES <br/></span>
+                <span className="text-brand-dark">MY CUSTOM PATCHES <br/></span>
                 <span className="text-brand-orange">FACTORY</span>
               </h2>
               
@@ -141,7 +141,7 @@ export default function AboutUs() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl h-full min-h-[400px]">
               <Image 
                 src="/assets/aboutus/factory-wide.png" 
-                alt="Panda Patches Factory" 
+                alt="My Custom Patches Factory" 
                 width={800} 
                 height={600} 
                 className="w-full h-full object-cover"

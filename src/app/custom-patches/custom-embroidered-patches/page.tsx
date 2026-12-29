@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/templates/ProductPageTemplate";
+
+export const metadata: Metadata = {
+  title: "Custom Embroidered Patches | My Custom Patches",
+  description: "Custom embroidered patches with a classic 3D textured look and fast heat press application for clothing brands. 12-14 day turnaround, rush in 4-7 days.",
+};
 
 export default function EmbroideredPatchesPage() {
   return (
